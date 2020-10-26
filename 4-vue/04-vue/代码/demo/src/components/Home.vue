@@ -1,0 +1,29 @@
+<template>
+  <div class="home">
+    <Header/>
+    <Banner/>
+    <Footer/>
+  </div>
+</template>
+
+<script>
+    import Header from "./common/Header";
+    import Banner from "./common/Banner";
+    import Footer from "./common/Footer";
+    export default {
+      name: "Home",
+      components: {Footer, Banner, Header},
+      data(){
+
+      },
+      comments:{
+        Header,
+        Banner,
+        Footer,
+      }
+    }
+</script>
+
+<style scoped>
+
+</style>
