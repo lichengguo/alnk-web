@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+    <script src="js/vue.js"></script>
+    <script src="js/filters.js"></script>
+</head>
+<body>
+    <div id="app">
+        <form action="">
+            账号：<input type="text" v-model="form.username"><span :style="user_style">{{user_text}}</span><br><br>
+            密码：<input type="password" v-model="form.password"><br><br>
+            确认密码：<input type="password" v-model="form.password2"><br><br>
+        </form>
+    </div>
+
+    <script>
+        var vm1 = new Vue({
+            el:"#app",
+            data:{
+                form:{
+                    username:"",
+                    password:"",
+                    password2:"",
+                },
+                user_style:{
+                    color: "red",
+                },
+                user_text:"用户名长度只能是4-10位"
+            },
+            // 监听属性
+            // 监听属性的变化
+            watch:{
+                "form.username":function(value){
+                    if(value.length>=4 && value.length<=10){
+                        this.user_style.color="blue";
+                        this.user_text="用户名长度合法！";
+                    }else{
+                        this.user_style.color="red";
+                        this.user_text="用户名长度只能是4-10位！";
+                    }
+                }
+            }
+        })
+    </script>
+</body>
+</html>

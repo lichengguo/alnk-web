@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+    <script src="js/vue.js"></script>
+    <style>
+    table{
+        width: 700px;
+        border-collapse: collapse; /* 合并表格的边框 */
+    }
+    tr{
+        height: 42px;
+    }
+    table,td,th{
+        border: 1px solid black;
+    }
+    .box{
+        background-color: #ddd;
+        border-radius: 5px;  /* 边框圆角 */
+        padding-top: 15px;
+        padding-left: 30px;
+        padding-bottom: 15px;
+        width: 290px;
+        height: 160px;
+        position: fixed;
+        margin: auto;
+        left: 0px;
+        right: 0px;
+        top:0;
+        bottom: 0;
+    }
+    </style>
+</head>
+<body>
+    <div id="app">
+        <button @click="is_show_form=true">添加商品</button>
+        <br><br>
+        <table>
+            <tr>
+                <th>商品ID</th>
+                <th>商品标题</th>
+                <th>商品数量</th>
+                <th>商品价格</th>
+                <th>操作</th>
+            </tr>
+            <tr v-for="goods in goods_list">
+                <td>{{goods.id}}</td>
+                <td>{{goods.name}}</td>
+                <td>{{goods.number}}</td>
+                <td>{{goods.price}}</td>
+                <td>
+                    <button>编辑</button>
+                    <button >删除</button>
+                </td>
+            </tr>
+        </table>
+        <div class="box" v-show="is_show_form">
+            商品标题: <input type="text" v-model="name"><br><br>
+            商品数量: <input type="text" v-model="number"><br><br>
+            商品价格: <input type="text" v-model="price"><br><br>
+            <button @click="add">保存</button>
+            <button @click="cancel">取消</button>
+        </div>
+    </div>
+    <script>
+        /*
+        * 添加商品的思路：
+        * 1. 用户点击"添加商品"，显示添加商品的表单
+        * 2. 用户在点击表单的保存按钮以后，把用户填写在表单里面的数据追加到data属性中的goods_list
+        * */
+        let vm = new Vue({
+            el:"#app",
+            data:{
+                id:"",      // 商品ID
+                name: "",   // 保存表单中的商品标题
+                number:"",  // 保存表单中的商品数量
+                price:"",   // 保存表单中的商品价格
+                is_show_form: false, // 控制表单显示隐藏
+                goods_list:[
+                    {"id":1,"name":"商品1","number":30,"price":30.5},
+                    {"id":2,"name":"商品1","number":30,"price":30.5},
+                    {"id":3,"name":"商品1","number":30,"price":30.5},
+                    {"id":4,"name":"商品1","number":30,"price":30.5},
+                    {"id":5,"name":"商品1","number":30,"price":30.5},
+                ],
+            },
+            methods: {
+                cancel: function(){
+                    // 隐藏表单
+                    this.is_show_form=false;
+                    // 清空值
+                    this.name='';
+                    this.number='';
+                    this.price='';
+                },
+                add: function(){
+                    // 如果有空值不添加
+                    if (this.name=="" || this.number=="" || this.price==""){
+                        return this.cancel()               
+                    }
+                    this.goods_list.push({
+                        "id": this.goods_list.length+1, // 原来的长度基础上+1
+                        "name":this.name,
+                        "number":this.number,
+                        "price":this.price,
+                    });
+                    // 可以在vue的方法中调用内部定义的方法,直接通过this.方法名()
+                    this.cancel();
+                }
+            }
+        })
+    </script>
+</body>
+</html>

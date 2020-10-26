@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+    <script src="js/vue.js"></script>
+    <script src="js/filters.js"></script>
+</head>
+<body>
+
+    <div id="app">
+        原价格：{{price|k2}}<br>
+        折扣价：{{new_price}}<br>
+    </div>
+
+    <script>
+
+        var vm1 = new Vue({
+            el:"#app",
+            data:{
+                price: 20.3,
+                sale: 0.6, // 折扣
+            },
+            // 过滤器
+            filters:{
+                k2(value){
+                    return value.toFixed(2)
+                }
+            },
+            // 计算属性
+            computed:{
+                new_price(){
+                    return (this.price*this.sale).toFixed(2);
+                }
+            }
+        })
+    </script>
+
+</body>
+</html>
