@@ -1,8 +1,8 @@
 一、html标签格式:
     标签名：h1
     标签属性：href
-    标签文本：yuan
-    <h1>yuan</h1>   闭合标签
+    标签文本：tom
+    <h1>tom</h1>       闭合标签
     <img src='href'>    自闭合标签
 
 

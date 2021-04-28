@@ -5,7 +5,8 @@
     <title>Title</title>
 </head>
 <body>
-    <!--table表格标签
+    <!--
+    table表格标签
         <thead> 表头
         <tr>: table row 行
             <th>: table head cell 表头数据
@@ -20,31 +21,33 @@
         rowspan:  单元格竖跨多少行（即合并单元格）竖向合并
         colspan:  单元格横跨多少列（即合并单元格）横向合并
     -->
-    <table border="1" cellspacing="0">
+    <table border="1px" cellspacing="0">
         <thead>
-        <tr>
-            <th>姓名</th>
-            <th>年龄</th>
-            <th>性别</th>
-        </tr>
+            <tr>
+                <th>姓名</th>
+                <th>年龄</th>
+                <th>性别</th>
+            </tr>
         </thead>
 
         <tbody>
-        <tr>
-            <td>张山</td>
-            <td>23</td>
-            <td>男</td>
-        </tr>
-        <tr>
-            <td>李四</td>
-            <td>23</td>
-            <td>男</td>
-        </tr>
-        <tr>
-            <td>王武</td>
-            <td>23</td>
-            <td>男</td>
-        </tr>
+            <tr>
+                <td>张山</td>
+                <td>23</td>
+                <td>男</td>
+            </tr>
+
+            <tr>
+                <td>李四</td>
+                <td>23</td>
+                <td>男</td>
+            </tr>
+
+            <tr>
+                <td>王武</td>
+                <td>23</td>
+                <td>男</td>
+            </tr>
         </tbody>
     </table>
     <hr>
@@ -52,27 +55,29 @@
     <!--合并单元格-->
     <table border="1px">
         <thead>
-        <tr>
-            <th>姓名</th>
-            <th>年龄</th>
-            <th>性别</th>
-        </tr>
+            <tr>
+                <th>姓名</th>
+                <th>年龄</th>
+                <th>性别</th>
+            </tr>
         </thead>
 
         <tbody>
-        <tr>
-            <td>张山</td>
-            <td colspan="2">23 男</td>
-        </tr>
-        <tr>
-            <td>李四</td>
-            <td>23</td>
-            <td rowspan="2">男</td>
-        </tr>
-        <tr>
-            <td>王武</td>
-            <td>23</td>
-        </tr>
+            <tr>
+                <td>张山</td>
+                <td colspan="2">23 男</td>
+            </tr>
+
+            <tr>
+                <td>李四</td>
+                <td>23</td>
+                <td rowspan="2">男</td>
+            </tr>
+
+            <tr>
+                <td>王武</td>
+                <td>23</td>
+            </tr>
         </tbody>
     </table>
 </body>
