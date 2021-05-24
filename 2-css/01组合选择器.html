@@ -4,32 +4,32 @@
     <meta charset="UTF-8">
     <title>Title</title>
     <style>
-        /*多元素选择器*/
+        /* 多元素选择器 */
         #i1,#i2,.c1{
             background-color: red;
         }
 
-        /*后代元素选择器*/
+        /* 后代元素选择器（有空格是后代选择器, 没有空格是且选择器） */
         .c2 .c3{
             background-color: blue;
         }
 
-        /*且选择器*/
+        /* 且选择器 */
         p.c4{
             background-color: green;
         }
 
-        /*子代选择器*/
+        /* 子代选择器 */
         .c5 > .c6{
             background-color: yellow;
         }
 
-        /*毗邻元素选择器 只匹配挨着C7的C8标签 只往下找*/
+        /* 毗邻元素选择器 只匹配挨着C7的C8标签 只往下找 */
         .c7 + .c8{
             background-color: red;
         }
 
-        /*普通兄弟选择器 只往下找*/
+        /* 普通兄弟选择器 只往下找 */
         .c9 ~ .c10{
             background-color: red;
         }
@@ -38,46 +38,47 @@
     </style>
 </head>
 <body>
-    <!--多元素选择器-->
-    <p id="i1">alex</p>
-    <p id="i2">egon</p>
-    <div class="c1">yuan</div>
+    <!-- 多元素选择器 -->
+    <p id="i1">tom</p>
+    <p id="i2">jerry</p>
+    <div class="c1">lisa</div>
     <hr>
 
-    <!--后代选择器-->
+
+    <!-- 后代选择器 -->
     <div class="c2">
-        <p class="c3">alex is dsb!</p>
+        <p class="c3">tom is dsb!</p>
         <div>
-            <p class="c3">alex</p>
+            <p class="c3">tom</p>
         </div>
     </div>
-    <div class="c3">egon</div>
+    <div class="c3">jerry</div>
     <hr>
 
-    <!--且选择器-->
+    <!-- 且选择器 -->
     <span class="c4">123</span>
     <p class="c4">456</p>
     <hr>
 
-    <!--子选择器-->
+    <!-- 子选择器 -->
     <div class="c5">
-        <div class="c6">alex 子代</div>
+        <div class="c6">tom 子代</div>
         <div>
-            <div class="c6"> alex 孙代</div>
+            <div class="c6"> tom 孙代</div>
         </div>
     </div>
     <hr>
 
-    <!--毗邻选择器-->
-    <div class="c8">c88888</div>
-    <div class="c7">c77777</div>
-    <div class="c8">c88888</div>
-    <div class="c8">c88888</div>
-    <div class="c8">c88888</div>
-    <div class="c8">c88888</div>
+    <!-- 毗邻选择器 -->
+    <div class="c8">c888881</div>
+    <div class="c7">c777772</div>
+    <div class="c8">c888883</div>
+    <div class="c8">c888884</div>
+    <div class="c8">c888885</div>
+    <div class="c8">c888886</div>
     <hr>
 
-    <!--普通兄弟选择器-->
+    <!-- 普通兄弟选择器 -->
     <div class="c10">1010101010</div>
     <div class="c9">9999</div>
     <div class="c10">1010101010</div>
