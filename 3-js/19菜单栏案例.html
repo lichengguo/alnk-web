@@ -70,25 +70,23 @@
 
     <!--内容区-->
     <div class="content-pg"></div>
-
-
-    <script>
-        var eles = document.getElementsByClassName('title');
-        var conn_eles = document.getElementsByClassName('conn');
-
-        for (var i=0;i<eles.length;i++) {
-            eles[i].onclick = function () {
-                // 隐藏所有菜单里面的内容
-                for (var j=0;j<conn_eles.length;j++) {
-                    conn_eles[j].classList.add('hide');
-                }
-
-                // 删除隐藏
-                this.nextElementSibling.classList.remove('hide');
-            }
-        }
-    </script>
 </div>
 
+<script>
+    let eles = document.getElementsByClassName('title');
+    let conn_eles = document.getElementsByClassName('conn');
+
+    for (let i=0;i<eles.length;i++) {
+        eles[i].onclick = function () {
+            // 隐藏所有菜单里面的内容
+            for (var j=0;j<conn_eles.length;j++) {
+                conn_eles[j].classList.add('hide');
+            }
+
+            // 删除隐藏
+            this.nextElementSibling.classList.remove('hide');
+        }
+    }
+</script>
 </body>
 </html>
