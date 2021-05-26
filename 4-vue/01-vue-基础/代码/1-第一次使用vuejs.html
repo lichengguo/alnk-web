@@ -3,16 +3,17 @@
 <head>
     <meta charset="UTF-8">
     <title>Title</title>
+    
     <!-- 1. 引入vue -->
     <script src="js/vue.js"></script>
 </head>
 <body>
 
 <div id="app">
-    <p>3. 通过vue对象提供的指令显示内容到html网页中</p>
+    <!-- 3. 通过vue对象提供的指令显示内容到html网页中 -->
     <h1>{{message}}</h1>
     <p @click="num+=1">{{num}}</p>
-    数值： <input type="text" v-model="num">
+    数值： <input type="text" v-model="num" disabled>
 </div>
 
 <script>
@@ -24,7 +25,6 @@
             num: 10084,
         }
     });
-
 </script>
 </body>
 </html>
