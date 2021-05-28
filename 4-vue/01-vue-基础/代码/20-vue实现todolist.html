@@ -8,6 +8,7 @@
 			width:600px;
 			margin:50px auto 0;
 		}
+
 		.inputtxt{
 			width:550px;
 			height:30px;
@@ -15,18 +16,21 @@
 			padding:0px;
 			text-indent:10px;
 		}
+
 		.inputbtn{
 			width:40px;
 			height:32px;
 			padding:0px;
 			border:1px solid #ccc;
 		}
+
 		.list{
 			margin:0;
 			padding:0;
 			list-style:none;
 			margin-top:20px;
 		}
+
 		.list li{
 			height:40px;
 			line-height:40px;
@@ -78,10 +82,10 @@
                 	console.log("我被执行了")
                     return false;
                 }
-
                 this.dolist.push(this.message);
                 this.message = ""
             },
+
             delItem(key){
                 // 删除和替换
                 // 参数1: 开始时的下标
@@ -90,20 +94,22 @@
                 // this.dolist.splice(key, 1, "你好");
                 this.dolist.splice(key, 1,);
             },
+
             upItem(key){
                 if(key==0){
                     return false;
                 }
                 // 向上移动
                 let result = this.dolist.splice(key,1); // 先删除元素在原来列表的位置，并拿取到该元素的返回值
-                this.dolist.splice(key-1,0,result[0]); // 插入新的元素
+                this.dolist.splice(key-1,0,result[0]);  // 插入新的元素
             },
+
             downItem(key){
                 // 向下移动
                 let result = this.dolist.splice(key, 1);
                 console.log(result);
                 this.dolist.splice(key+1,0,result[0]);
-            }
+            },
         }
     })
     </script>

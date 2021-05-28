@@ -39,9 +39,9 @@
 
     <div id="card">
         <div class="title">
-            <span @click="index=0" :class="index==0?'current':''">国内新闻</span>
-            <span @click="index=1" :class="index==1?'current':''">国际新闻</span>
-            <span @click="index=2" :class="index==2?'current':''">银河新闻</span>
+            <span @click="index=0" :class="index==0? 'current':'' ">国内新闻</span>
+            <span @click="index=1" :class="index==1? 'current':'' ">国际新闻</span>
+            <span @click="index=2" :class="index==2? 'current':'' ">银河新闻</span>
         </div>
         <div class="content">
             <div class="list" :class="index==0?'active':''">国内新闻列表</div>
@@ -49,6 +49,7 @@
             <div class="list" :class="index==2?'active':''">银河新闻列表</div>
         </div>
     </div>
+
     <script>
         // 思路：
         // 当用户点击标题栏的按钮[span]时，显示对应索引下标的内容块[.list]

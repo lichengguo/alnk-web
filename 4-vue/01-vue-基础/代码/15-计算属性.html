@@ -7,10 +7,9 @@
     <script src="js/filters.js"></script>
 </head>
 <body>
-
     <div id="app">
-        原价格：{{price|k2}}<br>
-        折扣价：{{new_price}}<br>
+        原价格：{{price|k2|RMB}}<br>
+        折扣价：{{new_price|RMB}}<br>
     </div>
 
     <script>
@@ -30,11 +29,10 @@
             // 计算属性
             computed:{
                 new_price(){
-                    return (this.price*this.sale).toFixed(2);
+                    return (this.price * this.sale).toFixed(2);
                 }
             }
         })
     </script>
-
 </body>
 </html>

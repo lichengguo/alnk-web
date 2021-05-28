@@ -3,33 +3,39 @@
 <head>
     <meta charset="UTF-8">
     <title>Title</title>
+
+    <!-- 注意引入vue.js -->
     <script src="js/vue.js"></script>
+    
     <style>
-    table{
-        width: 700px;
-        border-collapse: collapse; /* 合并表格的边框 */
-    }
-    tr{
-        height: 42px;
-    }
-    table,td,th{
-        border: 1px solid black;
-    }
-    .box{
-        background-color: #ddd;
-        border-radius: 5px;  /* 边框圆角 */
-        padding-top: 15px;
-        padding-left: 30px;
-        padding-bottom: 15px;
-        width: 290px;
-        height: 160px;
-        position: fixed;
-        margin: auto;
-        left: 0px;
-        right: 0px;
-        top:0;
-        bottom: 0;
-    }
+        table{
+            width: 700px;
+            border-collapse: collapse; /* 合并表格的边框 */
+        }
+
+        tr{
+            height: 42px;
+        }
+
+        table,td,th{
+            border: 1px solid black;
+        }
+
+        .box{
+            background-color: #ddd;
+            border-radius: 5px;  /* 边框圆角 */
+            padding-top: 15px;
+            padding-left: 30px;
+            padding-bottom: 15px;
+            width: 290px;
+            height: 160px;
+            position: fixed;
+            margin: auto;
+            left: 0px;
+            right: 0px;
+            top:0;
+            bottom: 0;
+        }
     </style>
 </head>
 <body>
@@ -88,7 +94,8 @@
                 ],
             },
             methods: {
-                cancel: function(){
+                //
+                cancel(){
                     // 隐藏表单
                     this.is_show_form=false;
                     // 清空值
@@ -98,7 +105,9 @@
                     this.number='';
                     this.price='';
                 },
-                add: function(){
+
+                //
+                add(){
                     // 如果有空值不添加
                     if (this.name=="" || this.number=="" || this.price==""){
                         return this.cancel()               
@@ -112,11 +121,14 @@
                     // 可以在vue的方法中调用内部定义的方法,直接通过this.方法名()
                     this.cancel();
                 },
-                del:function(key){
+
+                //
+                del(key){
                     this.goods_list.splice(key,1);
                 },
+
                 // 显示编辑的表单数据
-                edit: function(key){
+                edit(key){
                     // 根据key获取对应的数组成员,保存到表单中
                     this.id = this.goods_list[key].id
                     this.name = this.goods_list[key].name
@@ -125,15 +137,16 @@
                     this.key = key; // 保存当前要编辑的商品索引下标
                     this.is_show_form = true;
                 },
+
                 // 保存更新的数据
-                save:function(){
+                save(){
                     let key = this.key;
                     this.goods_list[key].name = this.name
                     this.goods_list[key].number = this.number
                     this.goods_list[key].price = this.price
                     this.cancel();
-                }
-            }
+                },
+            },
         })
     </script>
 </body>

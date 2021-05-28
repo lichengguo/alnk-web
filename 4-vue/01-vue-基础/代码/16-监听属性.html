@@ -4,7 +4,6 @@
     <meta charset="UTF-8">
     <title>Title</title>
     <script src="js/vue.js"></script>
-    <script src="js/filters.js"></script>
 </head>
 <body>
     <div id="app">
@@ -18,6 +17,7 @@
     <script>
         var vm1 = new Vue({
             el:"#app",
+
             data:{
                 form:{
                     username:"",
@@ -29,10 +29,11 @@
                 },
                 user_text:"用户名长度只能是4-10位"
             },
+
             // 监听属性
             // 监听属性的变化
             watch:{
-                "form.username":function(value){
+                "form.username": function(value){
                     if(value.length>=4 && value.length<=10){
                         this.user_style.color="blue";
                         this.user_text="用户名长度合法！";
@@ -40,8 +41,8 @@
                         this.user_style.color="red";
                         this.user_text="用户名长度只能是4-10位！";
                     }
-                }
-            }
+                },
+            },
         })
     </script>
 </body>

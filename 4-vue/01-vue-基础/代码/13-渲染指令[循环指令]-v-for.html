@@ -40,6 +40,8 @@
         <ul>
             <li v-for="book in book_list">{{book.title}}</li>
         </ul>
+        <hr>
+        <br>
 
         <table border="1" align="center" width="799">
             <tr>
@@ -55,9 +57,9 @@
                 <td>{{book.price}}</td>
             </tr>
         </table>
-
+        <hr>
+        <hr>
     </div>
-
     <script>
         var vm1 = new Vue({
             el:"#app",
@@ -73,25 +75,22 @@
     </script>
 
 
-
-        <ul id="test">
-            <!--i是每一个value值,j是每一个键名-->
-            <li v-for="value, attr in book">{{attr}}:{{value}}</li>
-        </ul>
-        <script>
-            var vm3 = new Vue({
-                el:"#test",
-                data:{
-                    book: {
-                        // "attr属性名":"value属性值"
-                        "id":11,
-                        "title":"图书名称1",
-                        "price":200
-                    },
+    <ul id="test">
+        <!-- k是每一个键名, v是每一个value值-->
+        <li v-for="v, k in book">{{k}}:{{v}}</li>
+    </ul>
+    <script>
+        var vm3 = new Vue({
+            el:"#test",
+            data:{
+                book: {
+                    // "attr属性名":"value属性值"
+                    "id":11,
+                    "title":"图书名称1",
+                    "price":200
                 },
-            })
-        </script>
-
-
+            },
+        })
+    </script>
 </body>
 </html>

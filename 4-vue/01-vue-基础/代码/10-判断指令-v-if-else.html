@@ -8,7 +8,7 @@
 <body>
     <div id="box">
         <div v-if="login_status" class="user-info">
-            <span>欢迎回到路飞学成～</span>
+            <span>欢迎～</span>
             <a href="">个人中心</a>
             <a href="">退出登录</a>
         </div>
@@ -23,7 +23,7 @@
         let vm = new Vue({
             el:"#box",
             data:{
-                login_status:false, // 假设有个登录状态
+                login_status: false, // 假设有个登录状态
             }
         })
     </script>

@@ -8,11 +8,12 @@
 <body>
     <div id="box">
         <div v-if="login_status==false" class="login">
-            <a href="" >登录</a>
+            <a href="#">登录</a>
             <a href="">注册</a>
         </div>
+        
         <div v-if="login_status==true" class="user-info">
-            <span>欢迎回到路飞学成～</span>
+            <div>欢迎～</div>
             <a href="">个人中心</a>
             <a href="">退出登录</a>
         </div>
@@ -23,7 +24,7 @@
             el:"#box",
             data:{
                 login_status:false, // 假设有个登录状态
-            }
+            },
         })
     </script>
 </body>

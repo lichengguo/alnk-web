@@ -26,7 +26,7 @@
 <body>
     <div id="box">
         <!-- :class={css样式类名: 变量} -->
-        <p :class="{red:red_bool,bg:bg_bool}">一段文本</p>
+        <p :class="{red:red_bool, bg:bg_bool}">一段文本</p>
         <button @click="red_bool=false;">去掉样式</button>
         <button @click="red_bool=true;">添加样式</button>
 
@@ -34,8 +34,8 @@
         <br>
         <br>
         <p :class="p_cls">一段文本</p>
-        <button @click="p_cls.red=false;p_cls.bg=false;">去掉样式</button>
-        <button @click="p_cls.red=true;p_cls.bg=true;">添加样式</button>
+        <button @click="p_cls.red=false, p_cls.bg=false;">去掉样式</button>
+        <button @click="p_cls.red=true, p_cls.bg=true;">添加样式</button>
 
         <br>
         <br>
