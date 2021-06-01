@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+
+<body>
+    <script>
+        // json语法
+        let human = {
+            "username": "tom",
+            "password": "1234567",
+            "age": 20,
+        };
+
+        console.log(human);
+        console.log(human["username"])
+        console.log(human.age)
+        console.log(typeof human);
+        console.log("--------------------")
+
+        // JSON对象提供对json格式数据的转换功能
+        // stringify(json对象)  # 用于把json转换成字符串
+        let result = JSON.stringify(human);
+        console.log(result); // {"username":"tom","password":"1234567","age":20}
+        console.log(typeof result); // string
+
+        // parse(字符串类型的json数据)  # 用于把字符串转成json对象
+        let json_str = '{"password":"1123","age":20,"name":"jerry"}';
+        console.log(json_str); // {"password":"1123","age":20,"name":"jerry"}
+        console.log(typeof json_str); // string
+
+        let json_obj = JSON.parse(json_str);
+        console.log(json_obj);
+        console.log(typeof json_obj); // object
+
+        console.log(json_obj.age) // 20
+    </script>
+</body>
+
+</html>

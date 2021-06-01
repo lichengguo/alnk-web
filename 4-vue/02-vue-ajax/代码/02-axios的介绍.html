@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+    <script src="js/vue.js"></script>
+    <script src="js/axios.js"></script>
+</head>
+
+<body>
+    <script>
+        /* 
+        vue.js默认没有提供ajax功能的
+        所以使用vue的时候，一般都会使用axios的插件来实现ajax与后端服务器的数据交互
+        注意，axios本质上就是javascript的ajax封装，所以会被同源策略限制
+        下载地址:
+        https://unpkg.com/axios@0.18.0/dist/axios.js 
+        https://unpkg.com/axios@0.18.0/dist/axios.min.js
+        
+        增 post
+        删 delete
+        改 put
+        查 get
+        axios提供发送请求的常用方法有两个：axios.get() 和 axios.post()
+
+        发送get请求
+        参数1：必填，字符串，请求的数据接口的url地址，例如请求地址：http://www.baidu.com?id=200
+        参数2：可选，json对象，要提供给数据接口的参数
+        参数3：可选，json对象，请求头信息
+        axios.get('服务器的资源地址 参数1',{
+            params:{
+                // 参数2
+                参数名:'参数值',
+            }
+
+        },{
+            // 参数3
+            responseData: "json",
+            
+        }).then(function (response) {
+            console.log("请求成功");
+            console.log(response);
+
+        }).catch(function (error) { 
+            console.log("请求失败");
+            console.log(error.response);
+        });
+
+        发送post请求
+        参数和使用和axios.get()一样
+        参数1: 必填，字符串，请求的数据接口的url地址
+        参数2：必填，json对象，要提供给数据接口的参数,如果没有参数，则必须使用{}
+        参数3：可选，json对象，请求头信息
+        axios.post('服务器的资源地址 参数1', {
+            // 参数2
+            username: 'tom',
+            password: '123456'
+        },{
+            // 参数3
+            responseData: "json",
+        })
+        .then(function (response) {
+            console.log(response);
+        })
+        .catch(function (error) {
+            console.log(error);
+        });
+        */
+    </script>
+</body>
+
+</html>
