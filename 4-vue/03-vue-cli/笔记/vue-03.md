@@ -1,6 +1,9 @@
-# 6. Vue自动化工具（Vue-cli）
+<hr>
+<hr>
+<hr>
+<br>
 
-## 6.4 使用Vue-CLI初始化创建项目
+## 使用Vue-CLI初始化创建项目
 
 ### 6.4.1 生成项目目录
 
@@ -22,9 +25,13 @@ npm run dev           # 运行这个命令就可以启动node提供的测试http
 
 运行了上面代码以后,终端下会出现以下效果提示：
 
-![1556157157993](assets/1556157157993.png)
+![](assets/image-20210601145208649.png)
 
-那么访问：http://localhost:8080/
+![image-20210601145229904](assets/image-20210601145229904.png)
+
+
+
+那么访问：http://localhost:8081
 
 ![1556157183149](assets/1556157183149.png)
 
@@ -184,10 +191,6 @@ src/router   路由,后面需要我们在使用Router路由的时候,自己声�
 
 
 
-
-
-
-
 ### 7.4  完成案例-点击加减数字
 
 在Home.vue的主体部分里面直接编写代码了
@@ -237,9 +240,44 @@ src/router   路由,后面需要我们在使用Router路由的时候,自己声�
 </style>
 ```
 
+
+
+在router/index.js文件增加路由
+
+```js
+import Vue from 'vue'
+import Router from 'vue-router'
+import HelloWorld from '@/components/HelloWorld'
+
+// 导入home页面
+import Home from '../components/Home'
+
+Vue.use(Router)
+
+export default new Router({
+  routes: [
+    {
+      path: '/',
+      name: 'HelloWorld',
+      component: HelloWorld
+    },
+
+    // 增加home页面路由
+    {
+      path: '/home',
+      name: 'Home',
+      component: Home
+    },
+  ]
+})
+
+```
+
+
+
 效果：
 
-![1556162360781](assets/1556162360781.png)
+![image-20210601145123261](assets/image-20210601145123261.png)
 
 
 
@@ -247,7 +285,7 @@ src/router   路由,后面需要我们在使用Router路由的时候,自己声�
 
 有时候开发vue项目时,页面也可以算是一个大组件,同时页面也可以分成多个子组件.
 
-因为,产生了父组件调用子组件的情况.
+因此,产生了父组件调用子组件的情况.
 
 例如,我们可以声明一个组件,作为父组件
 
@@ -279,9 +317,13 @@ src/router   路由,后面需要我们在使用Router路由的时候,自己声�
 
 ```
 
+
+
 然后，在父组件中调用上面声明的子组件。
 
 ![1552363770013](assets/1552363770013.png)
+
+
 
 最后,父组件被App.vue调用.就可以看到页面效果.
 
@@ -358,7 +400,7 @@ src/router   路由,后面需要我们在使用Router路由的时候,自己声�
 
 
 
-使用父组件传递数据给子组件时, 注意一下几点:
+使用父组件传递数据给子组件时, 注意以下几点:
 
 1. 传递数据是变量,则需要在属性左边<mark>添加冒号</mark>.
 
@@ -369,8 +411,6 @@ src/router   路由,后面需要我们在使用Router路由的时候,自己声�
 2. 父组件中修改了数据,在子组件中会被同步修改,但是,子组件中的数据修改了,是不会影响到父组件中的数据.
 
    这种情况,在开发时,也被称为"单向数据流"
-
-
 
 3. 事实上，我们如果要在子组件中把数据传递给父组件，也可以完成的。
 
@@ -441,7 +481,7 @@ new Vue({
     // 钩子方法，在页面中vue挂在data数据以后，自动执行
     created() {
       // 使用axios发送请求获取数据
-      this.$http.get("http://wthrcdn.etouch.cn/weather_mini?city=深圳").then(response=>{
+      this.$axios.get("http://wthrcdn.etouch.cn/weather_mini?city=深圳").then(response=>{
         console.log(response.data);
         console.log(response.data.data.ganmao);
         this.weather_info = response.data.data.ganmao;
