@@ -1,35 +1,29 @@
 <template>
-  <a-carousel autoplay>
-    <div v-for="banner in banner_list">
-      <a :href="banner.link"><img :src="banner.img" alt="" width="100%"></a>
-    </div>
-  </a-carousel>
+  <div class="banner">
+      <el-carousel trigger="click" height="506px">
+        <el-carousel-item v-for="bn in banner_list" v-bind:key="bn.id">
+          <a :href="bn.link"><img width="100%" :src="bn.img" alt=""></a>
+        </el-carousel-item>
+      </el-carousel>
+  </div>
 </template>
+
 <script>
   export default {
-    name: "Banner",
-    data() {
+    name:"Banner",
+    data(){
       return {
-        banner_list: [
-          {link: "http://www.baidu.com", img: "/static/banner/1.png"},
-          {link: "http://www.baidu.com", img: "/static/banner/2.png"},
-          {link: "http://www.baidu.com", img: "/static/banner/3.png"},
+        banner_list:[
+          {link:"http://www.baidu.com",img:"/static/banner/1.png"},
+          {link:"http://www.baidu.com",img:"/static/banner/2.png"},
+          {link:"http://www.baidu.com",img:"/static/banner/3.png"},
         ]
       };
     }
   }
 </script>
-<style scoped>
-  /* For demo */
-  .ant-carousel >>> .slick-slide {
-    text-align: center;
-    height: 506px;
-    line-height: 160px;
-    /*background: #364d79;*/
-    overflow: hidden;
-  }
 
-  .ant-carousel >>> .slick-slide h3 {
-    color: #fff;
-  }
+<style scoped>
+
 </style>
+
