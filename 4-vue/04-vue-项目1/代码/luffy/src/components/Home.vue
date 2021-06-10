@@ -10,6 +10,7 @@
   import Header from "./common/Header"
   import Banner from "./common/Banner"
   import Footer from "./common/Footer"
+  
   export default{
     name:"Home",
     data(){

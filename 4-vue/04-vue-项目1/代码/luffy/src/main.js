@@ -3,6 +3,7 @@
 import Vue from 'vue'
 import App from './App'
 import router from './router/index';
+
 // elementUI 导入
 import ElementUI from 'element-ui';
 import 'element-ui/lib/theme-chalk/index.css';

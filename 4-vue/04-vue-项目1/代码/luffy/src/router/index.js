@@ -1,32 +1,38 @@
 import Vue from "vue"
 import Router from "vue-router"
 
-// 后面这里引入可以被用户访问的页面组件
-import Home from "../components/Home"
+// 导入可以被用户访问的组件
+import Home from "@/components/Home"
+import Course from "@/components/Course"
+import Cart from "@/components/Cart"
 
 Vue.use(Router);
 
 export default new Router({
-  // 路由跳转模式，注意使用 history
   mode: "history",
-
-  // 路由规则
   routes:[
+    // 路由列表
     {
-      // name:"路由别名",
-      name:"Home",
-      // path: "路由地址",
       path: "/",
-      // component: 组件类名,
-      component: Home,
-    },{
-      // name:"路由别名",
-      name:"Home",
-      // path: "路由地址",
-      path: "/home",
-      // component: 组件类名,
-      component: Home,
+      name: "Home",
+      component:Home,
     },
+    {
+      path: "/home",
+      name: "Home",
+      component:Home,
+    },
+    {
+      path: "/course",
+      name: "Course",
+      component:Course,
+    },
+    ,{
+      path: "/cart",
+      name:"Cart",
+      component: Cart,
+    },
+
   ]
 })
 

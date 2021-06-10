@@ -10,7 +10,7 @@
           </el-col>
           <el-col class="nav" :span="16">
               <el-row>
-                <el-col :span="3"><router-link to="/">免费课</router-link></el-col>
+                <el-col :span="3"><router-link class="current" to="/">免费课</router-link></el-col>
                 <el-col :span="3"><router-link to="/">轻课</router-link></el-col>
                 <el-col :span="3"><router-link to="/">学位课</router-link></el-col>
                 <el-col :span="3"><router-link to="/">题库</router-link></el-col>
@@ -18,7 +18,7 @@
               </el-row>
           </el-col>
           <el-col class="login-bar" :span="5">
-            <el-row>
+            <el-row v-if="token">
               <el-col class="cart-ico" :span="9">
                 <router-link to="">
                   <b class="goods-number">0</b>
@@ -37,6 +37,21 @@
                     <el-menu-item index="2-3">退出登录</el-menu-item>
                   </el-submenu>
                 </el-menu>
+              </el-col>
+            </el-row>
+            <el-row v-else>
+              <el-col class="cart-ico" :span="9">
+                <router-link to="">
+                  <img class="cart-icon" src="@/assets/cart.svg" alt="">
+                  <span><router-link to="/cart">购物车</router-link></span>
+                </router-link>
+              </el-col>
+              <el-col :span="10" :offset="5">
+                <span class="register">
+                  <router-link to="/login">登录</router-link>
+                  &nbsp;&nbsp;|&nbsp;&nbsp;
+                  <router-link to="/register">注册</router-link>
+                </span>
               </el-col>
             </el-row>
           </el-col>
@@ -60,6 +75,14 @@
 
 <style scoped>
   .header{
+    top:0;
+    left:0;
+    right:0;
+    margin: auto;
+    background-color: #fff;
+    height: 80px;
+    z-index: 1000;
+    position: fixed;
     box-shadow: 0 0.5px 0.5px 0 #c9c9c9;
   }
   .header .el-container{
@@ -70,9 +93,6 @@
     height: 80px!important;
     padding:0;
   }
-  .logo{
-
-  }
   .logo img{
     padding-top: 22px;
   }
@@ -82,13 +102,19 @@
   }
 
   .nav .el-col a{
-    display: block;
+    display: inline-block;
     text-align: center;
     padding-bottom: 16px;
     padding-left: 5px;
     padding-right: 5px;
     position: relative;
     font-size: 16px;
+    margin-left: 20px;
+  }
+
+  .nav .el-col .current{
+    color: #4a4a4a;
+    border-bottom: 4px solid #ffc210;
   }
 
   .login-bar{
@@ -134,4 +160,3 @@
   }
 
 </style>
-

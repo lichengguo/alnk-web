@@ -14,10 +14,10 @@ export default {
 </script>
 
 <style>
-<style>
   body{
     padding: 0;
     margin:0;
+    margin-top: 80px;
   }
   a{
     text-decoration: none;
@@ -33,5 +33,9 @@ export default {
   .el-menu--popup{
     min-width: 140px;
   }
-</style>
+  ul{
+    list-style: none;
+    padding:0;
+    margin:0;
+  }
 </style>
